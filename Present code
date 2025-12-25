@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Surprise 🎄</title>
+<style>
+    body {
+        background: linear-gradient(#0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .gift-container {
+        text-align: center;
+    }
+
+    .gift-box {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: auto;
+        cursor: pointer;
+    }
+
+    .box {
+        width: 200px;
+        height: 150px;
+        background: #c1121f;
+        position: absolute;
+        bottom: 0;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .lid {
+        width: 200px;
+        height: 50px;
+        background: #780000;
+        position: absolute;
+        top: 0;
+        border-radius: 10px 10px 0 0;
+        transform-origin: bottom;
+        transition: transform 1s ease;
+    }
+
+    .ribbon {
+        position: absolute;
+        background: gold;
+    }
+
+    .ribbon.vertical {
+        width: 20px;
+        height: 200px;
+        left: 90px;
+    }
+
+    .ribbon.horizontal {
+        width: 200px;
+        height: 20px;
+        top: 65px;
+    }
+
+    .surprise {
+        display: none;
+        margin-top: 20px;
+        animation: fadeIn 1.5s ease forwards;
+    }
+
+    .surprise img {
+        width: 250px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 18px;
+        background: gold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .open .lid {
+        transform: rotateX(140deg);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="gift-container">
+    <h1>🎁 Merry Christmas 🎄</h1>
+
+    <div class="gift-box" id="gift">
+        <div class="lid"></div>
+        <div class="box"></div>
+        <div class="ribbon vertical"></div>
+        <div class="ribbon horizontal"></div>
+    </div>
+
+    <button onclick="openGift()">Open 🎄</button>
+
+    <div class="surprise" id="surprise">
+        <h2>Surprise! 🎉</h2>
+        <img src=https://share.google/U77ZpDzoCwypEpTDC alt="Christmas Surprise">
+    </div>
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("gift").classList.add("open");
+    setTimeout(() => {
+        document.getElementById("surprise").style.display = "block";
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
